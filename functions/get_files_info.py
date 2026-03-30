@@ -1,4 +1,6 @@
 import os
+from google.genai import types
+
 
 def get_files_info(working_directory, directory="."):
     try:
@@ -24,35 +26,17 @@ def get_files_info(working_directory, directory="."):
         return dir_members_info
     except Exception as e:
         return f"Error: {str(e)}"
-
-   
-    """
-    Get information about files in a directory.
-
-    Args:
-        working_directory (str): The base directory to search for files.
-        directory (str): The subdirectory to search within the working directory.
-
-    Returns:
-        list: A list of dictionaries containing file information.
-
-    import os
-
-    target_directory = os.path.join(working_directory, directory)
-    if not os.path.exists(target_directory):
-        raise FileNotFoundError(f"Directory '{target_directory}' does not exist.")
-
-    files_info = []
-    for root, _, files in os.walk(target_directory):
-        for file in files:
-            file_path = os.path.join(root, file)
-            file_info = {
-                "name": file,
-                "path": file_path,
-                "size": os.path.getsize(file_path),
-                "last_modified": os.path.getmtime(file_path),
-            }
-            files_info.append(file_info)
-
-    return files_info
-"""
+    
+schema_get_files_info = types.FunctionDeclaration(
+    name="get_files_info",
+    description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
+            ),
+        },
+    ),
+)
